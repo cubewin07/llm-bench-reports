@@ -8,29 +8,29 @@ migrations). The tasks, the codebase snapshot, the answer keys and the transcrip
 holds only scores, in a closed format that cannot carry task content, and a dashboard that draws them.
 
 > **Right now the dashboard shows demo data.** The models (`demo/model-a` and so on) are fictional and the scores are
-> synthetic, so the layout can be built and checked before real runs exist. A banner says so on every page. Real
+> synthetic, so the layout can be built and checked before real runs exist. A banner and a tag in the top bar say so. Real
 > results replace the demo automatically once `data/results.jsonl` has records.
 
 ## Reading the dashboard
 
-The dashboard has five tabs: **Summary** (verdict, leaderboard, best model per kind of work), **Compare**, **Cost & reliability**,
-**Behaviour** and **Tasks**.
+The dashboard is split into short views. The address holds the view and the filters, so any view can be linked.
 
-| View | What it answers |
-|---|---|
-| Which model for which work | Per category: the best model so far, whether its lead is real, and whether a cheaper model is statistically tied with it |
-| Leaderboard | Mean score with a 95% interval, plus reliability, cost and time per model |
-| Paired differences | Model A minus model B on the tasks both ran. Pairing removes task difficulty, so these intervals are much narrower than comparing two overall scores |
-| Score by category | Model × category, with the interval drawn inside each cell |
-| Score against cost / time | Which models are on the frontier: nothing cheaper (or faster) scores higher |
-| Reliability | pass@1 against pass^3, the chance that all three runs pass |
-| Calibration | When a model says it is 80% sure, is it right 80% of the time? |
-| Contamination check | Do models score higher on tasks whose fix was public before their training cutoff? |
-| How models fail | Share of runs with each failure flag: regressions, test tampering, made-up references, giving up and so on |
-| Over time | Score per run, to catch silent model updates and harness changes |
-| Tasks | Every task by every model, with item health: saturated, dead or flat tasks get flagged |
+| View | Panel | What it answers |
+|---|---|---|
+| Overview | Opening | The finding in a sentence, written from the verdicts, next to every model's mean score and 95% interval. The scale bar shows the smallest gap this many tasks can reliably detect |
+| | Which model for which work | Per category: the best model so far, whether its lead is real, and whether a cheaper model is statistically tied with it. Categories with too few tasks are folded away |
+| Scores | Paired differences | Model A minus model B on the tasks both ran. Pairing removes task difficulty, so these intervals are much narrower than comparing two overall scores |
+| | Score by category | Model × category, with the interval drawn inside each cell |
+| Cost and time | Score against cost / time | Which models are on the frontier: nothing cheaper (or faster) scores higher |
+| Reliability | Reliability | pass@1 against pass^3, the chance that all three runs pass |
+| | Contamination check | Do models score higher on tasks whose fix was public before their training cutoff? |
+| | Calibration | When a model says it is 80% sure, is it right 80% of the time? |
+| Failures | How models fail | Share of runs that did not pass, then the share with each failure flag: regressions, test tampering, made-up references, giving up and so on |
+| Over time | Over time | Score per run, to catch silent model updates and harness changes |
+| Tasks | Tasks | Mean score per category; open one for every task by every model, with item health: saturated, dead or flat tasks get flagged |
 
-Charts have a table view. Track and split filters sit above everything:
+An open dot in the verdict and category views means fewer than five tasks: treat it as an anecdote. "How to read
+this" on each panel holds the full explanation, and every chart has a table view. Track and split filters sit above everything:
 
 - **Controlled** gives every model the same agent loop, tools, prompts and limits. Use it to compare models.
 - **Native agents** runs each model in its vendor's own coding CLI. Use it to compare products.
@@ -50,7 +50,7 @@ Charts have a table view. Track and split filters sit above everything:
   Otherwise the dashboard says the models can't be told apart, or that there are too few tasks.
 - The main views use each model's latest run of each task. The trend view keeps every run.
 - Harness errors are counted and shown, but left out of scores.
-- The summary verdict shows the smallest gap the current task count can detect. A few dozen tasks can only separate models
+- The scale bar in the opening chart shows the smallest gap the current task count can detect. A few dozen tasks can only separate models
   that are far apart, and the dashboard says so rather than ranking noise.
 - `scripts/benchstats.py` is a byte-for-byte copy of the private harness's statistics module, so the numbers here
   match the private reports exactly.
