@@ -8,16 +8,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="masthead">
-      <div>
-        <h1>llm-bench results</h1>
-        <p class="lede">Which model to use for which kind of software work. Each task comes from one real full-stack codebase
-          (Spring Boot, React, Redis, WebSockets). Every number has an interval, and every comparison is paired.</p>
-      </div>
-      <button id="theme" class="ghost" type="button" aria-label="Switch colour theme">Theme: auto</button>
-    </header>
+  <a class="skip" href="#app" id="skip">Skip to results</a>
+  <header class="bar">
+    <div class="bar-in">
+      <h1 class="mark">llm-bench</h1>
+      <span class="demo-tag" id="demo-tag" hidden>Demo data</span>
+      <nav class="jump" id="jump" aria-label="Views"></nav>
+      <button id="theme" type="button" aria-label="Switch colour theme">Theme: auto</button>
+    </div>
+  </header>
 
+  <div class="page">
     <div id="banner" hidden></div>
 
     <form id="filters" class="filters" aria-label="Filters">
@@ -32,7 +33,7 @@
       <p class="filter-note" id="filter-note"></p>
     </form>
 
-    <main id="app" aria-live="polite">
+    <main id="app" tabindex="-1">
       <p class="empty">Loading results…</p>
     </main>
 
